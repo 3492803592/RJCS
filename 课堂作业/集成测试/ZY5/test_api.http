@@ -1,0 +1,82 @@
+@baseUrl = http://localhost:5000
+
+### 1. 查看库存
+GET {{baseUrl}}/inventory
+
+### 2. 创建订单 - 正常情况
+POST {{baseUrl}}/order
+Content-Type: application/json
+
+{
+  "item": "book",
+  "qty": 2
+}
+
+### 3. 创建订单 - 不存在的商品
+POST {{baseUrl}}/order
+Content-Type: application/json
+
+{
+  "item": "nonexistent",
+  "qty": 1
+}
+
+### 4. 创建订单 - 库存不足
+POST {{baseUrl}}/order
+Content-Type: application/json
+
+{
+  "item": "book",
+  "qty": 100
+}
+
+### 5. 创建订单 - 数量为0（错误情况）
+POST {{baseUrl}}/order
+Content-Type: application/json
+
+{
+  "item": "book",
+  "qty": 0
+}
+
+### 6. 处理支付
+POST {{baseUrl}}/payment
+Content-Type: application/json
+
+{
+  "order_id": 1,
+  "amount": 100
+}
+
+### 7. 处理支付 - 不存在的订单
+POST {{baseUrl}}/payment
+Content-Type: application/json
+
+{
+  "order_id": 999,
+  "amount": 100
+}
+
+### 8. 查看所有订单
+GET {{baseUrl}}/orders
+
+### 9. 查看所有支付记录
+GET {{baseUrl}}/payments
+
+### 10. 完整业务流程测试
+### 10.1 创建订单
+POST {{baseUrl}}/order
+Content-Type: application/json
+
+{"item": "pen", "qty": 1}
+
+### 10.2 支付订单
+POST {{baseUrl}}/payment
+Content-Type: application/json
+
+{"order_id": 2, "amount": 50}
+
+### 10.3 查看最终状态
+GET {{baseUrl}}/inventory
+GET {{baseUrl}}/orders
+GET {{baseUrl}}/payments

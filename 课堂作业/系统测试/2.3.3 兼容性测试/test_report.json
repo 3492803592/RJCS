@@ -1,0 +1,44 @@
+{
+  "summary": {
+    "total_tests": 5,
+    "passed": 5,
+    "failed": 0,
+    "browsers": [
+      "chrome"
+    ]
+  },
+  "details": [
+    {
+      "test": "页面加载测试",
+      "status": "PASS",
+      "screenshot": "screenshots/chrome_page_load_1764125705.png",
+      "browser": "chrome"
+    },
+    {
+      "test": "成功登录测试(admin)",
+      "status": "PASS",
+      "screenshot": "screenshots/chrome_success_login_admin_1764125707.png",
+      "browser": "chrome",
+      "credentials": "admin/123456"
+    },
+    {
+      "test": "成功登录测试(user)",
+      "status": "PASS",
+      "screenshot": "screenshots/chrome_success_login_user_1764125709.png",
+      "browser": "chrome",
+      "credentials": "user/123456"
+    },
+    {
+      "test": "失败登录测试",
+      "status": "PASS",
+      "screenshot": "screenshots/chrome_failed_login_1764125711.png",
+      "browser": "chrome"
+    },
+    {
+      "test": "表单验证测试",
+      "status": "PASS",
+      "screenshot": "screenshots/chrome_form_validation_1764125712.png",
+      "browser": "chrome"
+    }
+  ]
+}
